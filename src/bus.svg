@@ -1,0 +1,33 @@
+<svg viewBox="0 0 146 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#86bcdd"/><stop offset=".28" stop-color="#304d72"/><stop offset=".65" stop-color="#081529"/><stop offset="1" stop-color="#213756"/></linearGradient>
+ <linearGradient id="chrome" x2="0" y2="1"><stop stop-color="#fff9da"/><stop offset=".5" stop-color="#8697b0"/><stop offset=".78" stop-color="#34425e"/><stop offset="1" stop-color="#ffedc6"/></linearGradient>
+ <pattern id="print" width="16" height="14" patternUnits="userSpaceOnUse"><rect width="16" height="14" fill="#b52e40"/><path fill="#fff2d0" d="M8 0l2 3 4-1-1 4 3 2-4 1 1 4-4-1-2 2-2-3-4 1 2-4-3-2 4-1V1l3 2z"/><path d="M8 3l4 4-4 4-4-4z" fill="#263c78"/><circle cx="8" cy="7" r="1.7" fill="#39d4c8"/></pattern>
+</defs>
+<path d="M7 82L88 50l51 14-84 41z" fill="#010713" opacity=".6"/>
+<g stroke="#070c18" stroke-width="5" fill="url(#chrome)"><ellipse cx="25" cy="86" rx="7" ry="10"/><ellipse cx="72" cy="90" rx="8" ry="12"/><ellipse cx="122" cy="68" rx="7" ry="11"/></g>
+<path d="M9 39L86 6l47 10 6 46-79 36L6 84z" fill="#263c78" stroke="#0c152c" stroke-width="3"/>
+<path d="M9 39L86 6l47 10-75 36z" fill="#8397ca" stroke="#ffedbc" stroke-width="2"/>
+<path d="M21 36L86 9l35 8-61 28z" fill="url(#print)"/>
+<path d="M35 40L98 12M45 44l63-30M63 45l64-29" stroke="#ffd695" stroke-width="2"/>
+<g transform="matrix(.95 -.43 0 1 59 50)">
+<rect width="81" height="44" rx="3" fill="#192e58"/>
+<path d="M0 2H81M0 25H81M0 42H81" stroke="#54ddc6" stroke-width="3"/>
+<path d="M3 5H78V22H3Z" fill="url(#glass)" stroke="#f6dcaf" stroke-width="2"/>
+<path d="M18 5V22M33 5V22M48 5V22M63 5V22" stroke="#dac899" stroke-width="3"/>
+<rect y="27" width="81" height="13" fill="url(#print)"/>
+<path d="M0 45H81" stroke="#eee0bd" stroke-width="3"/>
+<path d="M1 48Q12 22 23 48M54 48Q65 22 76 48" stroke="#d1ab71" stroke-width="2" fill="none"/>
+</g>
+<g transform="matrix(1 .24 -.07 1 10 33)">
+<rect width="52" height="55" rx="6" fill="#263c78" stroke="#f6ddbe" stroke-width="2"/>
+<path d="M0 9V0L7-9l6 3 13-12L39-6l6-3 7 9v9z" fill="url(#print)" stroke="#ffd983" stroke-width="2"/>
+<rect x="4" y="-2" width="44" height="13" rx="3" fill="#121e35" stroke="#55e4c8" stroke-width="2"/>
+<text x="26" y="8.7" font-family="Arial" font-size="12" text-anchor="middle" font-weight="900" fill="ivory">W-11</text>
+<path d="M4 14H48L50 33Q26 36 2 33Z" fill="url(#glass)" stroke="#efdbb8" stroke-width="2"/>
+<path d="M26 14V34M-5 26V15H3M56 26V15H50" fill="none" stroke="#cad9ef" stroke-width="2"/>
+<rect x="-8" y="19" width="6" height="10" rx="2" fill="#a5b8cb"/><rect x="54" y="19" width="6" height="10" rx="2" fill="#c3d8eb"/>
+<rect y="35" width="52" height="12" fill="url(#print)"/>
+<path d="M1 54H52" stroke="url(#chrome)" stroke-width="6"/>
+<rect x="16" y="43" width="20" height="9" rx="2" fill="#0c152c" stroke="#efdbb8"/><path d="M17 46H35M17 49H35" stroke="#bacbdb"/>
+<g fill="#fffed2" stroke="#ffad36" stroke-width="2"><circle cx="7" cy="48" r="4"/><circle cx="45" cy="48" r="4"/></g></g></svg>
