@@ -5,3 +5,5 @@ dist/
 *.log
 tests/screenshots/
 
+# Local demo API credential
+ai-key.txt

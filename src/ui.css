@@ -1,23 +1,14 @@
 @import 'tailwindcss' source(none);
 @source './main.tsx';
 @font-face {
-  font-family: Inter;
-  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
-  font-weight: 100 900;
-}
-@font-face {
-  font-family: Space;
-  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2');
-  font-weight: 300 700;
-}
-@font-face {
   font-family: Naskh;
   src: url('@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-500-normal.woff2');
 }
 main {
+  font-family: var(--font);
   --ink: #f1f5f9;
   --dim: #a6b6c9;
-  --accent: #37e2c5;
+  --accent: #faf9f6;
   --bg: #101926f7;
   --raised: #202d40;
   --rule: #ffffff17;
@@ -26,8 +17,7 @@ main {
   inset: 0;
   color: var(--ink);
   font:
-    14px Inter,
-    sans-serif;
+    14px var(--font);
   letter-spacing: -0.02em;
   overflow: hidden;
 }
@@ -36,7 +26,7 @@ main {
   --dim: #51627a;
   --bg: #fffffffa;
   --raised: #eaf0f7;
-  --accent: #006859;
+  --accent: #102440;
   --rule: #10244021;
   --shadow: 0 8px 24px #07193420;
 }
@@ -86,7 +76,7 @@ header {
   z-index: 5;
 }
 .brand {
-  font: 700 28px Space;
+  font: 700 28px var(--font);
   letter-spacing: -1.35px;
   gap: 9px;
 }
@@ -120,14 +110,14 @@ input {
   width: 0;
   flex: 1;
   color: var(--ink);
-  font: 14px Inter;
+  font: 14px var(--font);
 }
 input::placeholder {
   color: var(--dim);
 }
 kbd {
   border: 1px solid var(--rule);
-  font: 13px Inter;
+  font: 13px var(--font);
   padding: 2px 6px;
   border-radius: 5px;
 }
@@ -147,7 +137,7 @@ nav button {
 }
 nav button[aria-pressed='true'] {
   color: var(--accent);
-  background: #00d9b515;
+  background: #6b82a833;
 }
 .demo {
   gap: 9px;
@@ -156,8 +146,8 @@ nav button[aria-pressed='true'] {
   font-size: 13px;
 }
 .demo i {
-  background: #ffb547;
-  box-shadow: 0 0 0 4px #ffb54719;
+  background: #6b82a8;
+  box-shadow: 0 0 0 4px #6b82a833;
   border-radius: 50%;
   width: 7px;
   height: 7px;
@@ -217,14 +207,14 @@ nav button[aria-pressed='true'] {
 }
 h2,
 h3 {
-  font: 650 22px/1.22 Space;
+  font: 650 22px/1.22 var(--font);
   letter-spacing: -0.045em;
 }
 h3 {
   font-size: 18px;
 }
 small {
-  font: 400 12px/1.4 Inter;
+  font: 400 12px/1.4 var(--font);
   color: var(--dim);
   letter-spacing: 0;
 }
@@ -296,7 +286,7 @@ b,
 }
 .chip {
   color: var(--route);
-  font: 700 15px Space;
+  font: 700 15px var(--font);
   background: color-mix(in srgb, var(--route) 13%, transparent);
   border-radius: 8px;
   display: grid;
@@ -343,7 +333,7 @@ b,
   margin: 16px 0;
 }
 .arrival strong {
-  font: 650 32px Space;
+  font: 650 32px var(--font);
   letter-spacing: -0.06em;
 }
 .arrival small,
@@ -390,7 +380,7 @@ b,
 .primary {
   width: 100%;
   padding: 14px;
-  background: #00d9b5;
+  background: #102440;
   color: #071d24;
   border-radius: 12px;
   font-weight: 650;
@@ -398,7 +388,7 @@ b,
   margin-top: 18px;
 }
 .primary:hover {
-  background: #41ead0;
+  background: #2f4a75;
 }
 .tools {
   position: absolute;
@@ -517,7 +507,7 @@ nav button:hover,
   bottom: calc(100% + 4px);
   background: #0c1424;
   color: var(--route);
-  font: 700 12px Space;
+  font: 700 12px var(--font);
   padding: 2px 8px;
   border-radius: 7px;
   border: 1px solid var(--route);
@@ -550,12 +540,12 @@ nav button:hover,
   background: #0b101899;
 }
 .you {
-  background: #4487ff;
+  background: #2f4a75;
   width: 18px;
   height: 18px;
   border-radius: 50%;
   border: 3px solid white;
-  box-shadow: 0 0 0 14px #4487ff40;
+  box-shadow: 0 0 0 14px #2f4a7540;
 }
 @media (max-width: 1150px) {
   header {
@@ -840,3 +830,35 @@ nav button:hover,
     transition: none !important;
   }
 }
+
+/* Brand: navy and white, on-route buses */
+main{--bg:#0b0f16f2;--raised:#182233;--ink:#faf9f6;--dim:#a9b2c1;--accent:#faf9f6;font-family:var(--font)}
+main.light{--bg:#fffffff5;--raised:#eef1f6;--ink:#102440;--dim:#53627a;--accent:#102440}
+main input,main .brand,main kbd{font-family:inherit}
+.primary,.primary:hover{background:var(--ink);color:var(--bg);box-shadow:inset 6px 0 #b52e40}
+.vehicle{width:36px;height:36px}
+.vehicle img{width:17px;height:32px;margin:2px auto;display:block;transition:rotate .25s linear}
+.vehicle.selected img,.vehicle:hover img{width:20px;height:38px;margin:-1px auto}
+.vehicle.selected:before{inset:-5px;background:transparent}
+.vehicle span{font-family:inherit;font-size:10px;padding:0 5px}
+
+/* Bus sheet */
+.sheet{display:flex;flex-direction:column;gap:10px;animation:enter .4s cubic-bezier(.2,.8,.2,1)}
+.sheet>*{flex-shrink:0}
+.sheet .hero{display:flex;justify-content:space-between;align-items:center}
+.sheet .hero h3{font-size:21px;font-weight:500}
+.sheet .hero img{height:72px;rotate:60deg;margin-right:18px;filter:drop-shadow(0 6px 8px #0005)}
+.sheet .box{border:1px solid var(--rule);border-radius:16px;padding:4px 14px}
+.sheet .box p{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;margin:0}
+.sheet .box p+p{border-top:1px solid var(--rule)}
+.sheet .box small{display:block;color:var(--dim)}
+.sheet .box button,.sheet select{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:var(--raised);color:var(--ink)}
+.sheet .primary{margin-top:0}
+
+:root{--font:'Helvetica Neue',Helvetica,Arial,sans-serif}
+.vehicle span{background:#102440;color:#faf9f6;border-color:#faf9f6}
+.vehicle.selected:before{box-shadow:none;border-color:var(--ink,#102440)}
+.chip{background:#102440!important;color:#faf9f6!important;border:1px solid #6b82a8}
+.themeBtn{position:fixed;z-index:20;right:12px;bottom:134px;background:#102440;color:#faf9f6;border:1px solid #faf9f6;border-radius:30px;padding:10px 16px;font:500 14px var(--font)}
+@media(max-width:759px){.themeBtn{top:124px;bottom:auto;left:248px;right:auto}}
+.portal~.themeBtn,.rc~.themeBtn{top:auto;left:auto;right:12px;bottom:12px}

@@ -69,7 +69,7 @@ const zoom = (a: number, b: number, c: number) => [
 ]
 export function style(light: boolean): StyleSpecification {
   const tone = (dark: string, day: string) => (light ? day : dark)
-  const ink = tone('#101929', '#e8ebef')
+  const ink = tone('#0b0f16', '#ffffff')
   const layer = (name: string) => ({ source: 'city', 'source-layer': name })
   const roads = (
     id: string,
@@ -95,36 +95,36 @@ export function style(light: boolean): StyleSpecification {
       id: 'park',
       type: 'fill',
       ...layer('park'),
-      paint: { 'fill-color': tone('#123235', '#cfdfd4') },
+      paint: { 'fill-color': tone('#0f1622', '#f1f3f7') },
     },
     {
       id: 'cover',
       type: 'fill',
       ...layer('landcover'),
-      paint: { 'fill-color': tone('#152e35', '#d5e6dc') },
+      paint: { 'fill-color': tone('#0f1622', '#f1f3f7') },
     },
     {
       id: 'water',
       type: 'fill',
       ...layer('water'),
-      paint: { 'fill-color': tone('#071020', '#b8d8ec') },
+      paint: { 'fill-color': tone('#102440', '#dbe2ee') },
     },
     roads(
       'lanes',
       ['service', 'track', 'path', 'minor'],
-      tone('#223045', '#f9fbfe'),
+      tone('#1a2231', '#e9ecf2'),
       zoom(0.45, 1.25, 5),
     ),
     roads(
       'streets',
       ['tertiary', 'secondary'],
-      tone('#2d3d53', '#fff'),
+      tone('#232d3f', '#dfe3eb'),
       zoom(0.8, 2, 8),
     ),
     roads(
       'arteries',
       ['primary', 'motorway', 'trunk'],
-      tone('#405068', '#fff'),
+      tone('#323e55', '#cfd5e1'),
       zoom(1, 3, 12),
     ),
     {
@@ -152,10 +152,10 @@ export function style(light: boolean): StyleSpecification {
       source: 'routes',
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
-        'line-width': [15, 4, 24][i],
-        'line-blur': i === 0 ? 10 : 0,
-        'line-color': ['get', 'color'],
-        'line-opacity': [0.47, 1, 0][i],
+        'line-width': [8, 4, 24][i],
+        'line-blur': 0,
+        'line-color': i === 0 ? ink : ['match', ['get', 'id'], 'W-11', tone('#faf9f6', '#102440'), 'G-7', tone('#9db0d6', '#3d5c94'), tone('#6b82a8', '#7286ad')],
+        'line-opacity': [1, 1, 0][i],
         'line-opacity-transition': { duration: 240 },
       },
     })),
@@ -166,8 +166,8 @@ export function style(light: boolean): StyleSpecification {
       paint: {
         'circle-radius': zoom(2, 4, 6),
         'circle-stroke-width': 2.4,
-        'circle-color': tone('#0b1018', 'white'),
-        'circle-stroke-color': ['get', 'color'],
+        'circle-color': tone('#0b0f16', '#ffffff'),
+        'circle-stroke-color': ['match', ['get', 'id'], 'W-11', tone('#faf9f6', '#102440'), 'G-7', tone('#9db0d6', '#3d5c94'), tone('#6b82a8', '#7286ad')],
       },
     },
     {
@@ -181,7 +181,7 @@ export function style(light: boolean): StyleSpecification {
         'text-anchor': 'top',
         'text-offset': [0, 0.9],
       },
-      paint: labelPaint(tone('#fff', '#102440')),
+      paint: labelPaint(tone('#faf9f6', '#102440')),
     },
     ...[3, 2, 1].map((n) => ({
       id: 'labels' + n,

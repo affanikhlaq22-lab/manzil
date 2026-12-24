@@ -32,6 +32,7 @@ import {
   Scan,
   Clock3,
   Radio,
+  Trophy,
 } from 'lucide-react'
 import { TransitMap, type MapApi } from './TransitMap'
 import {
@@ -46,11 +47,21 @@ import {
   type Point,
 } from './transit'
 import './ui.css'
+import { useLight, toggleTheme, ThemeButton } from './theme'
+import { BusSheet } from './BusSheet'
+import { Rescue } from './Rescue'
+import { Portal } from './Portal'
+import { Ranking } from './Ranking'
+import { RiderAlert } from './Alerts'
+import { Splash } from './Splash'
+import { routeInk } from './brand'
+import './brand.css'
 
 const tabs = [
   ['Map', MapIcon],
   ['Routes', RouteIcon],
   ['Saved', Bookmark],
+  ['Top', Trophy],
 ] as const
 const norm = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, '')
@@ -64,7 +75,7 @@ const aliases: Record<string, string> = {
   'Sea View': 'seaview beach',
   Karsaz: 'shahrah e faisal',
 }
-const marker = (r: Route) => ({ '--route': r.color }) as CSSProperties
+const marker = (r: Route) => ({ '--route': routeInk(r.id) }) as CSSProperties
 const chip = (r: Route) => (
   <span className="chip" style={marker(r)}>
     {r.id}
@@ -89,7 +100,7 @@ function App() {
   const [query, setQuery] = useState(''),
     [popup, pop] = useState(''),
     [notice, say] = useState('')
-  const [light, setLight] = useState(false),
+  const light = useLight(),
     [labels, setLabels] = useState(true),
     [stops, setStops] = useState(true)
   const [saved, setSaved] = useState(initialSaved),
@@ -248,10 +259,12 @@ function App() {
           ? 'Nearby buses'
           : mode === 'Saved'
             ? 'Saved routes'
+            : mode === 'Top'
+              ? 'Top operators'
             : 'All routes'
   const busRow = (t: Vehicle) => (
     <button key={t.id} className="row" onClick={() => selectBus(t.id)}>
-      {route ? <BusFront size={22} color={t.route.color} /> : chip(t.route)}
+      {route ? <BusFront size={22} color={routeInk(t.route.id)} /> : chip(t.route)}
       <span className="copy">
         <b>{route ? t.id : 'To ' + t.destination}</b>
         <small>Next · {t.next.name}</small>
@@ -393,7 +406,7 @@ function App() {
               <Bookmark />
               Saved routes ({saved.length})
             </button>
-            <button onClick={() => setLight(!light)}>
+            <button onClick={() => toggleTheme()}>
               {light ? <Moon /> : <Sun />}
               {light ? 'Night' : 'Day'} map
             </button>
@@ -437,7 +450,7 @@ function App() {
                 [
                   light ? 'Night map' : 'Day map',
                   light ? Moon : Sun,
-                  () => setLight(!light),
+                  () => toggleTheme(),
                   false,
                 ],
                 ['Stop markers', MapPin, () => setStops(!stops), stops],
@@ -556,48 +569,15 @@ function App() {
         {!fold && (
           <div className="body">
             {v ? (
-              <>
-                <div className="trip">
-                  {chip(v.route)}
-                  <h3>To {v.destination}</h3>
-                </div>
-                <p>
-                  Bus {v.id} · {v.status}
-                </p>
-                <small>
-                  {v.route.from} → {v.route.to}
-                </small>
-                <div className="arrival">
-                  <strong>{etaText(v)}</strong>
-                  <div>
-                    <b>{v.next.name}</b>
-                    <small>Estimated arrival</small>
-                  </div>
-                </div>
-                <p className="flex gap-2">
-                  <Navigation size={16} />
-                  {v.status === 'At stop'
-                    ? 'At ' + v.next.name
-                    : 'After ' + v.previous.name}
-                </p>
-                <p className="flex gap-2">
-                  <UsersRound size={16} />
-                  {v.occupancy}
-                </p>
-                <button
-                  className="primary"
-                  onClick={() => {
-                    if (!follow) map.current?.focus(v.coord, 14)
-                    setFollow(!follow)
-                  }}
-                >
-                  <Radio size={18} />
-                  {follow ? 'Stop tracking' : 'Track bus'}
-                </button>
-                <button className="link" onClick={() => selectRoute(v.route)}>
-                  View {v.route.id} route <ArrowRight />
-                </button>
-              </>
+              <BusSheet
+                v={v}
+                tracking={follow}
+                onTrack={() => {
+                  if (!follow) map.current?.focus(v.coord, 14)
+                  setFollow(!follow)
+                }}
+                onRoute={() => selectRoute(v.route)}
+              />
             ) : route ? (
               <>
                 <div className="trip">
@@ -676,6 +656,8 @@ function App() {
                   View all routes <ArrowRight />
                 </button>
               </>
+            ) : mode === 'Top' ? (
+              <Ranking />
             ) : (
               <>
                 {active.map(routeRow)}
@@ -705,4 +687,22 @@ if (
   document.open()
   document.write(page)
   document.close()
-} else createRoot(document.getElementById('root')!).render(<App />)
+} else {
+  const Root = () => {
+    const [hash, setHash] = useState(location.hash)
+    useEffect(() => {
+      const on = () => setHash(location.hash)
+      addEventListener('hashchange', on)
+      return () => removeEventListener('hashchange', on)
+    }, [])
+    return (
+      <>
+        {hash === '#rescue' ? <Rescue /> : hash === '#app' ? <Portal /> : (<><App /><a className="rescueLink" href="#rescue">Rescue Clock</a><a className="menuLink" href="#app">Sign in</a></>)}
+        <ThemeButton />
+        <RiderAlert />
+        <Splash />
+      </>
+    )
+  }
+  createRoot(document.getElementById('root')!).render(<Root />)
+}

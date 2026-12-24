@@ -1,0 +1,19 @@
+RESCUE CLOCK: JUDGE DEMO
+
+Before the demo
+1. Put these files into your project folder.
+2. Optional, for real AI reading: make a file called ai-key.txt next to server.cjs and paste your Anthropic API key in it. Without it the app uses built in rules and says so on screen. Never share that file.
+3. On Windows, double click "Start Manzil for phones". Keep the window open.
+4. Put both phones on the same Wi-Fi and open the "Phones" address shown in the window.
+
+Demo
+1. Phone A: Continue as rider. Send: Van 7 kharab hai, 12 log wait kar rahe hain.
+2. The app asks where the van is. Reply: Numaish
+3. Phone B: Continue as dispatcher. Van 3 is rejected (8 seats). Van 9 is rejected (driver not approved). Approve Van 12.
+4. Phone A shows the plan. Point out that the clock is still running.
+5. Phone A: Confirm arrival. The clock stops.
+
+Failure case
+Reset demo, report again, then on Phone B tap "Demo: expire availability". The screen says Unresolved and shows an escalation draft. Nothing is sent.
+
+Everything is fictional. No live GPS, bookings or passenger records.

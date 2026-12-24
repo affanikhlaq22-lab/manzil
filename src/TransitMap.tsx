@@ -2,8 +2,9 @@ import { useEffect, useRef, useImperativeHandle, forwardRef } from 'react'
 import ml, { LngLatBounds } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { routes, feed, type Point, type Route, type Stop } from './transit'
-import busSvg from './bus.svg?raw'
+import { busType } from './busTypes'
 import { style, emphasis } from './style'
+import { routeInk } from './brand'
 
 export type MapApi = {
   fit: (route?: Route) => void
@@ -56,7 +57,7 @@ export const TransitMap = forwardRef<MapApi, Props>(
       const p = current.current,
         id = p.selected?.id || ''
       m.setPaintProperty('line', 'line-opacity', emphasis(id, 1))
-      m.setPaintProperty('glow', 'line-opacity', emphasis(id, 0.48))
+      m.setPaintProperty('glow', 'line-opacity', emphasis(id, 1))
       m.setPaintProperty('stops', 'circle-opacity', emphasis(id, 1))
       m.setPaintProperty('stops', 'circle-stroke-opacity', emphasis(id, 1))
       m.setFilter('stopNames', ['==', 'id', id])
@@ -175,24 +176,14 @@ export const TransitMap = forwardRef<MapApi, Props>(
         const el = document.createElement('button')
         el.className = 'vehicle'
         el.setAttribute('aria-label', 'View bus ' + v.id)
-        el.style.setProperty('--route', v.route.color)
+        el.style.setProperty('--route', routeInk(v.route.id))
         const tag = document.createElement('span')
         tag.textContent = v.route.id
         const art = new Image()
         art.alt = ''
         art.draggable = false
-        const sprite = busSvg.replace('W-11', v.route.id)
-        const images = [
-          sprite,
-          sprite.replace(
-            '<text ',
-            '<text transform="translate(52 0) scale(-1 1)" ',
-          ),
-        ].map(
-          (svg) =>
-            'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        )
-        art.src = images[0]
+        art.src =
+          'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(busType(v.route.id).art)
         el.append(tag, art)
         el.onclick = (e) => {
           e.stopPropagation()
@@ -201,8 +192,6 @@ export const TransitMap = forwardRef<MapApi, Props>(
         return {
           el,
           art,
-          images,
-          flipped: false,
           marker: new ml.Marker({ element: el, subpixelPositioning: true })
             .setLngLat(v.coord)
             .addTo(m),
@@ -224,18 +213,7 @@ export const TransitMap = forwardRef<MapApi, Props>(
           const selected = p.bus === v.id
           el.classList.toggle('muted', !!p.selected && p.selected !== v.route)
           el.classList.toggle('selected', selected)
-          const angle = ((v.heading % 360) + 360) % 360
-          const tilt = Math.min(
-            32,
-            Math.max(-32, angle < 180 ? angle - 113 : angle - 247),
-          )
-          const flipped = angle < 180
-          if (flipped !== markers[i].flipped) {
-            markers[i].flipped = flipped
-            art.src = markers[i].images[Number(flipped)]
-            art.style.transform = flipped ? 'scaleX(-1)' : ''
-          }
-          art.style.rotate = tilt + 'deg'
+          art.style.rotate = v.heading + 'deg'
           marker.setLngLat(v.coord)
           if (m.getBounds().contains(v.coord)) visible.push(v.id)
           if (selected && p.tracking && !m.isMoving() && now - checked > 1000)

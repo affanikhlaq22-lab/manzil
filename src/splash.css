@@ -1,0 +1,19 @@
+.splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;color:#102440;font-family:var(--font);letter-spacing:-.02em;animation:splashOut .35s 2.25s forwards}
+.splash svg{width:148px;overflow:visible}
+.splash .ink{fill:#102440}.splash .paper,.splash .lamp{fill:#fff}
+.splash .ajrakStar{fill:var(--ajrak);transform-origin:48px 21px;animation:starIn .8s .55s both cubic-bezier(.2,.9,.3,1.3)}
+.splash .bus{animation:arrive .8s both cubic-bezier(.2,.9,.3,1.15)}
+.splash .lamp{animation:blink .45s 1.2s 2}
+.splash h1{font-size:34px;font-weight:500;animation:fadeUp .5s .7s both}
+.splash h1 span{font-weight:500;margin-left:8px}
+.splash p{font-weight:300;animation:fadeUp .5s .95s both}
+.splash i{width:150px;height:3px;border-radius:3px;margin-top:14px;background:linear-gradient(currentColor,currentColor) left/0 100% no-repeat #6b82a830;animation:load 1.9s .2s forwards ease-in-out}
+:root[data-theme=dark] .splash{background:#0b0f16;color:#faf9f6}
+:root[data-theme=dark] .splash .ink{fill:#faf9f6}
+:root[data-theme=dark] .splash .paper,:root[data-theme=dark] .splash .lamp{fill:#0b0f16}
+@keyframes arrive{from{opacity:0;transform:translateX(-70px)}}
+@keyframes starIn{from{opacity:0;transform:rotate(-180deg) scale(0)}}
+@keyframes blink{50%{fill:var(--ajrak)}}
+@keyframes fadeUp{from{opacity:0;translate:0 10px}}
+@keyframes load{to{background-size:100% 100%}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
